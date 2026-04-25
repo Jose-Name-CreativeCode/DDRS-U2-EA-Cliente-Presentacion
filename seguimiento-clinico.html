@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGHI | Seguimiento clínico</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="seguimiento">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand__icon">🏥</span>
+        <div>
+          <h1>SGHI</h1>
+          <p>Sistema Hospitalario</p>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Menú principal">
+        <a class="menu__link" href="index.html">Inicio</a>
+        <a class="menu__link" href="seguimiento-clinico.html">Seguimiento clínico</a>
+        <a class="menu__link" href="modificar-expediente.html">Modificar expediente</a>
+        <a class="menu__link" href="consultar-tratamiento.html">Consultar tratamiento</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <p class="eyebrow">Consulta de información clínica</p>
+        <h2>Consultar seguimiento clínico del paciente</h2>
+        <p class="lead">
+          Visualiza el estado general del paciente, su evolución médica y el historial de
+          consultas registradas.
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="panel__header">
+          <h3>Búsqueda de paciente</h3>
+        </div>
+        <form class="search-bar" onsubmit="buscarPaciente(event)">
+          <div class="field">
+            <label for="patientSearch">ID del paciente o nombre</label>
+            <input id="patientSearch" type="text" placeholder="Ej. P-001 o María López Hernández">
+          </div>
+          <button class="btn btn--primary" type="submit">Buscar paciente</button>
+        </form>
+      </section>
+
+      <div id="patientAlert" class="alert" role="status" aria-live="polite"></div>
+
+      <section class="info-grid">
+        <article class="panel">
+          <div class="panel__header">
+            <h3>Información general del paciente</h3>
+            <button class="btn btn--secondary" type="button" onclick="verDetallePaciente()">Ver detalle</button>
+          </div>
+          <div class="details-grid">
+            <div class="detail-item">
+              <span class="detail-item__label">ID paciente</span>
+              <strong id="patientId">P-001</strong>
+            </div>
+            <div class="detail-item">
+              <span class="detail-item__label">Nombre completo</span>
+              <strong id="patientName">María López Hernández</strong>
+            </div>
+            <div class="detail-item">
+              <span class="detail-item__label">Edad</span>
+              <strong id="patientAge">46 años</strong>
+            </div>
+            <div class="detail-item">
+              <span class="detail-item__label">Sexo</span>
+              <strong id="patientSex">Femenino</strong>
+            </div>
+            <div class="detail-item">
+              <span class="detail-item__label">Tipo de sangre</span>
+              <strong id="patientBloodType">O+</strong>
+            </div>
+            <div class="detail-item">
+              <span class="detail-item__label">Estado del expediente</span>
+              <strong id="recordStatusLabel" class="status status--success">Activo</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__header">
+            <h3>Seguimiento clínico</h3>
+          </div>
+          <div class="details-grid">
+            <div class="detail-item">
+              <span class="detail-item__label">Fecha de consulta</span>
+              <strong id="followupDate">24/04/2026</strong>
+            </div>
+            <div class="detail-item">
+              <span class="detail-item__label">Médico responsable</span>
+              <strong id="followupDoctor">Dr. Carlos Ramírez</strong>
+            </div>
+            <div class="detail-item detail-item--full">
+              <span class="detail-item__label">Diagnóstico</span>
+              <strong id="followupDiagnosis">Hipertensión controlada</strong>
+            </div>
+            <div class="detail-item detail-item--full">
+              <span class="detail-item__label">Evolución médica</span>
+              <strong id="followupEvolution">Paciente estable, con signos vitales en rangos adecuados y apego al tratamiento.</strong>
+            </div>
+            <div class="detail-item detail-item--full">
+              <span class="detail-item__label">Observaciones</span>
+              <strong id="followupObservations">Continuar control mensual y mantener dieta baja en sodio.</strong>
+            </div>
+            <div class="detail-item">
+              <span class="detail-item__label">Próxima cita</span>
+              <strong id="followupNextAppointment">30/05/2026</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel__header">
+          <h3>Historial de consultas</h3>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Médico</th>
+                <th>Diagnóstico</th>
+                <th>Estado de cita</th>
+              </tr>
+            </thead>
+            <tbody id="consultHistoryBody"></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button class="btn btn--primary" type="button" onclick="buscarPaciente()">Buscar paciente</button>
+          <button class="btn btn--secondary" type="button" onclick="verDetallePaciente()">Ver detalle</button>
+          <a class="btn btn--ghost" href="index.html">Regresar al inicio</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

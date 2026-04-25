@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SGHI | Consultar tratamiento</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="tratamiento">
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand__icon">🏥</span>
+          <div>
+            <h1>SGHI</h1>
+            <p>Sistema Hospitalario</p>
+          </div>
+        </div>
+
+        <nav class="menu" aria-label="Menú principal">
+          <a class="menu__link" href="index.html">Inicio</a>
+          <a class="menu__link" href="seguimiento-clinico.html"
+            >Seguimiento clínico</a
+          >
+          <a class="menu__link" href="modificar-expediente.html"
+            >Modificar expediente</a
+          >
+          <a class="menu__link" href="consultar-tratamiento.html"
+            >Consultar tratamiento</a
+          >
+        </nav>
+      </aside>
+
+      <main class="content">
+        <header class="page-header">
+          <p class="eyebrow">Consulta de terapias y medicamentos</p>
+          <h2>Consultar tratamiento médico</h2>
+          <p class="lead">
+            Revisa el tratamiento activo del paciente, indicaciones clínicas y
+            antecedentes terapéuticos previos.
+          </p>
+        </header>
+
+        <section class="panel">
+          <div class="panel__header">
+            <h3>Búsqueda de tratamiento</h3>
+          </div>
+          <form class="search-bar" onsubmit="buscarTratamiento(event)">
+            <div class="field">
+              <label for="treatmentSearch"
+                >ID del paciente o ID del tratamiento</label
+              >
+              <input
+                id="treatmentSearch"
+                type="text"
+                placeholder="Ej. P-001 o T-875"
+              />
+            </div>
+            <button class="btn btn--primary" type="submit">
+              Buscar tratamiento
+            </button>
+          </form>
+        </section>
+
+        <div
+          id="treatmentAlert"
+          class="alert"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <section class="info-grid">
+          <article class="panel">
+            <div class="panel__header">
+              <h3>Información del paciente</h3>
+            </div>
+            <div class="details-grid">
+              <div class="detail-item">
+                <span class="detail-item__label">ID paciente</span>
+                <strong id="treatmentPatientId">P-001</strong>
+              </div>
+              <div class="detail-item">
+                <span class="detail-item__label">Nombre completo</span>
+                <strong id="treatmentPatientName">María López Hernández</strong>
+              </div>
+              <div class="detail-item">
+                <span class="detail-item__label">Edad</span>
+                <strong id="treatmentPatientAge">46 años</strong>
+              </div>
+              <div class="detail-item">
+                <span class="detail-item__label">Tipo de consulta</span>
+                <select id="consultType">
+                  <option>Seguimiento</option>
+                  <option>Primera vez</option>
+                  <option>Urgencias</option>
+                </select>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__header">
+              <h3>Información del tratamiento</h3>
+            </div>
+            <div class="details-grid">
+              <div class="detail-item">
+                <span class="detail-item__label">ID tratamiento</span>
+                <strong id="treatmentId">T-875</strong>
+              </div>
+              <div class="detail-item">
+                <span class="detail-item__label">Medicamento</span>
+                <strong id="medicationName">Losartán 50 mg</strong>
+              </div>
+              <div class="detail-item">
+                <span class="detail-item__label">Dosis</span>
+                <strong id="treatmentDose">1 tableta</strong>
+              </div>
+              <div class="detail-item">
+                <span class="detail-item__label">Frecuencia</span>
+                <strong id="treatmentFrequency">Cada 24 horas</strong>
+              </div>
+              <div class="detail-item">
+                <span class="detail-item__label">Duración</span>
+                <strong id="treatmentDuration">6 meses</strong>
+              </div>
+              <div class="detail-item">
+                <span class="detail-item__label">Fecha de inicio</span>
+                <strong id="treatmentStartDate">15/01/2026</strong>
+              </div>
+              <div class="detail-item">
+                <span class="detail-item__label">Fecha de fin</span>
+                <strong id="treatmentEndDate">15/07/2026</strong>
+              </div>
+              <div class="detail-item detail-item--full">
+                <span class="detail-item__label">Indicaciones</span>
+                <strong id="treatmentInstructions"
+                  >Tomar después del desayuno y mantener control mensual de
+                  presión arterial.</strong
+                >
+              </div>
+              <div class="detail-item">
+                <span class="detail-item__label">Estado del tratamiento</span>
+                <select id="treatmentStatus">
+                  <option selected>Activo</option>
+                  <option>Finalizado</option>
+                  <option>Suspendido</option>
+                </select>
+              </div>
+              <div class="detail-item">
+                <span class="detail-item__label">Médico responsable</span>
+                <strong id="treatmentDoctor">Dr. Carlos Ramírez</strong>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel__header">
+            <h3>Tratamientos anteriores</h3>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID tratamiento</th>
+                  <th>Medicamento</th>
+                  <th>Periodo</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="treatmentHistoryBody"></tbody>
+            </table>
+          </div>
+          <div class="actions">
+            <button
+              class="btn btn--primary"
+              type="button"
+              onclick="buscarTratamiento()"
+            >
+              Buscar tratamiento
+            </button>
+            <button
+              class="btn btn--secondary"
+              type="button"
+              onclick="imprimirIndicaciones()"
+            >
+              Imprimir indicaciones
+            </button>
+            <a class="btn btn--ghost" href="index.html">Regresar al inicio</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque, quae!
+    Accusantium dolorum officiis inventore illo enim ex aliquam incidunt eos
+    laudantium!
+  </p>
+</html>

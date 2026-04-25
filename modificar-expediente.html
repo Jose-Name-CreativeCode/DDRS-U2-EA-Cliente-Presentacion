@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGHI | Modificar expediente</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="expediente">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand__icon">🏥</span>
+        <div>
+          <h1>SGHI</h1>
+          <p>Sistema Hospitalario</p>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Menú principal">
+        <a class="menu__link" href="index.html">Inicio</a>
+        <a class="menu__link" href="seguimiento-clinico.html">Seguimiento clínico</a>
+        <a class="menu__link" href="modificar-expediente.html">Modificar expediente</a>
+        <a class="menu__link" href="consultar-tratamiento.html">Consultar tratamiento</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <p class="eyebrow">Edición del expediente digital</p>
+        <h2>Modificar los datos del expediente digital</h2>
+        <p class="lead">
+          Actualiza información administrativa y antecedentes clínicos del paciente en el
+          expediente electrónico.
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="panel__header">
+          <h3>Búsqueda de expediente</h3>
+        </div>
+        <form class="search-bar" onsubmit="buscarExpediente(event)">
+          <div class="field">
+            <label for="recordSearch">ID expediente, ID paciente o nombre</label>
+            <input id="recordSearch" type="text" placeholder="Ej. EXP-3176, P-002 o José Martínez Silva">
+          </div>
+          <button class="btn btn--primary" type="submit">Buscar expediente</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel__header">
+          <h3>Formulario de modificación</h3>
+        </div>
+
+        <div id="saveMessage" class="alert" role="status" aria-live="polite"></div>
+
+        <form id="expedienteForm" class="form-grid">
+          <div class="field">
+            <label for="expedienteId">ID expediente</label>
+            <input id="expedienteId" name="expedienteId" type="text" value="EXP-2458" required>
+          </div>
+          <div class="field">
+            <label for="patientRecordId">ID paciente</label>
+            <input id="patientRecordId" name="patientRecordId" type="text" value="P-001" required>
+          </div>
+          <div class="field field--full">
+            <label for="fullName">Nombre completo</label>
+            <input id="fullName" name="fullName" type="text" value="María López Hernández" required>
+          </div>
+          <div class="field">
+            <label for="birthDate">Fecha de nacimiento</label>
+            <input id="birthDate" name="birthDate" type="date" value="1980-08-15" required>
+          </div>
+          <div class="field">
+            <label for="phone">Teléfono</label>
+            <input id="phone" name="phone" type="tel" value="555-248-3690" required>
+          </div>
+          <div class="field">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" value="maria.lopez@example.com" required>
+          </div>
+          <div class="field field--full">
+            <label for="address">Domicilio</label>
+            <textarea id="address" name="address" rows="3" required>Av. Salud 124, Col. Centro, Ciudad de México</textarea>
+          </div>
+          <div class="field field--full">
+            <label for="familyHistory">Antecedentes familiares</label>
+            <textarea id="familyHistory" name="familyHistory" rows="3">Hipertensión arterial en línea materna.</textarea>
+          </div>
+          <div class="field field--full">
+            <label for="personalHistory">Antecedentes personales</label>
+            <textarea id="personalHistory" name="personalHistory" rows="3">Control médico periódico y dieta supervisada.</textarea>
+          </div>
+          <div class="field">
+            <label for="allergies">Alergias</label>
+            <input id="allergies" name="allergies" type="text" value="Ninguna registrada">
+          </div>
+          <div class="field">
+            <label for="chronicDiseases">Enfermedades crónicas</label>
+            <input id="chronicDiseases" name="chronicDiseases" type="text" value="Hipertensión">
+          </div>
+          <div class="field field--full">
+            <label for="generalNotes">Observaciones generales</label>
+            <textarea id="generalNotes" name="generalNotes" rows="3">Paciente en seguimiento activo con buena adherencia al tratamiento.</textarea>
+          </div>
+          <div class="field">
+            <label for="recordStatus">Estado del expediente</label>
+            <select id="recordStatus" name="recordStatus" required>
+              <option value="">Selecciona una opción</option>
+              <option value="activo" selected>Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+          </div>
+        </form>
+
+        <div class="actions">
+          <button class="btn btn--primary" type="button" onclick="guardarCambios()">Guardar cambios</button>
+          <button class="btn btn--secondary" type="button" onclick="limpiarFormulario('expedienteForm')">Limpiar formulario</button>
+          <button class="btn btn--ghost" type="button" onclick="cancelarEdicion()">Cancelar</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
