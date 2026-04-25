@@ -1,87 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SGHI | Inicio</title>
-  <link rel="stylesheet" href="css/styles.css">
-</head>
-<body data-page="inicio">
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="brand">
-        <span class="brand__icon">🏥</span>
-        <div>
-          <h1>SGHI</h1>
-          <p>Sistema Hospitalario</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SGHI | Inicio</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="inicio">
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand__icon">🏥</span>
+          <div>
+            <h1>SGHI</h1>
+            <p>Sistema Hospitalario</p>
+          </div>
         </div>
-      </div>
 
-      <nav class="menu" aria-label="Menú principal">
-        <a class="menu__link" href="index.html">Inicio</a>
-        <a class="menu__link" href="seguimiento-clinico.html">Seguimiento clínico</a>
-        <a class="menu__link" href="modificar-expediente.html">Modificar expediente</a>
-        <a class="menu__link" href="consultar-tratamiento.html">Consultar tratamiento</a>
-      </nav>
-    </aside>
+        <nav class="menu" aria-label="Menú principal">
+          <a class="menu__link" href="index.html">Inicio</a>
+          <a class="menu__link" href="seguimiento-clinico.html"
+            >Seguimiento clínico</a
+          >
+          <a class="menu__link" href="modificar-expediente.html"
+            >Modificar expediente</a
+          >
+          <a class="menu__link" href="consultar-tratamiento.html"
+            >Consultar tratamiento</a
+          >
+        </nav>
+      </aside>
 
-    <main class="content">
-      <header class="page-header">
-        <p class="eyebrow">Capa cliente / Presentación</p>
-        <h2>Sistema de Gestión Hospitalaria Integral</h2>
-        <p class="lead">
-          Plataforma web orientada a la consulta y administración de información clínica,
-          diseñada bajo un enfoque Cliente/Servidor para facilitar el acceso a servicios
-          hospitalarios desde distintos dispositivos.
-        </p>
-      </header>
-
-      <section class="hero-card">
-        <div>
-          <p class="hero-card__label">Panel principal</p>
-          <h3>Accede a los módulos clave del SGHI</h3>
-          <p>
-            Navega entre el seguimiento clínico, la actualización del expediente digital
-            y la consulta de tratamientos médicos desde una interfaz clara y académica.
+      <main class="content">
+        <header class="page-header">
+          <p class="eyebrow">Capa cliente / Presentación</p>
+          <h2>Sistema de Gestión Hospitalaria Integral</h2>
+          <p class="lead">
+            Plataforma web orientada a la consulta y administración de
+            información clínica, diseñada bajo un enfoque Cliente/Servidor para
+            facilitar el acceso a servicios hospitalarios desde distintos
+            dispositivos.
           </p>
-        </div>
-        <div class="hero-card__badge">Arquitectura Cliente/Servidor</div>
-      </section>
+        </header>
 
-      <section class="cards-grid" aria-label="Accesos rápidos">
-        <article class="feature-card">
-          <div class="feature-card__icon">🩺</div>
-          <h3>Consultar seguimiento clínico del paciente</h3>
-          <p>
-            Revisa la evolución médica, observaciones, citas y el historial de consultas
-            del paciente.
-          </p>
-          <a class="btn btn--primary" href="seguimiento-clinico.html">Ir a seguimiento clínico</a>
-        </article>
+        <section class="hero-card">
+          <div>
+            <p class="hero-card__label">Panel principal</p>
+            <h3>Accede a los módulos clave del SGHI</h3>
+            <p>
+              Navega entre el seguimiento clínico, la actualización del
+              expediente digital y la consulta de tratamientos médicos desde una
+              interfaz clara y académica.
+            </p>
+          </div>
+        </section>
 
-        <article class="feature-card">
-          <div class="feature-card__icon">🗂️</div>
-          <h3>Modificar datos del expediente digital</h3>
-          <p>
-            Actualiza la información de contacto, antecedentes clínicos y estado del
-            expediente digital.
-          </p>
-          <a class="btn btn--primary" href="modificar-expediente.html">Ir a modificar expediente</a>
-        </article>
+        <section class="cards-grid" aria-label="Accesos rápidos">
+          <article class="feature-card">
+            <div class="feature-card__icon">🩺</div>
+            <h3>Consultar seguimiento clínico del paciente</h3>
+            <p>
+              Revisa la evolución médica, observaciones, citas y el historial de
+              consultas del paciente.
+            </p>
+            <a class="btn btn--primary" href="seguimiento-clinico.html"
+              >Ir a seguimiento clínico</a
+            >
+          </article>
 
-        <article class="feature-card">
-          <div class="feature-card__icon">💊</div>
-          <h3>Consultar tratamiento médico</h3>
-          <p>
-            Consulta medicamentos, dosis, indicaciones médicas y antecedentes de
-            tratamientos anteriores.
-          </p>
-          <a class="btn btn--primary" href="consultar-tratamiento.html">Ir a tratamientos</a>
-        </article>
-      </section>
-    </main>
-  </div>
+          <article class="feature-card">
+            <div class="feature-card__icon">🗂️</div>
+            <h3>Modificar datos del expediente digital</h3>
+            <p>
+              Actualiza la información de contacto, antecedentes clínicos y
+              estado del expediente digital.
+            </p>
+            <a class="btn btn--primary" href="modificar-expediente.html"
+              >Ir a modificar expediente</a
+            >
+          </article>
 
-  <script src="js/script.js"></script>
-</body>
+          <article class="feature-card">
+            <div class="feature-card__icon">💊</div>
+            <h3>Consultar tratamiento médico</h3>
+            <p>
+              Consulta medicamentos, dosis, indicaciones médicas y antecedentes
+              de tratamientos anteriores.
+            </p>
+            <a class="btn btn--primary" href="consultar-tratamiento.html"
+              >Ir a tratamientos</a
+            >
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
 </html>
